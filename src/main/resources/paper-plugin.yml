@@ -1,0 +1,38 @@
+name: uxmJumpPads
+version: '${version}'
+main: com.uxplima.jumppads.bootstrap.JumpPadsPlugin
+api-version: '26.2'
+authors: ['UXPLIMA']
+description: 'Jump pads: step on a pad and fly where it points.'
+website: 'https://www.uxplima.com'
+folia-supported: true
+
+permissions:
+  uxmjumppads.language:
+    description: Choose the language you read this plugin in
+    default: true
+
+  uxmjumppads.admin.*:
+    description: Everything an operator does with this plugin
+    default: op
+    children:
+      uxmjumppads.admin.edit: true
+      uxmjumppads.admin.doctor: true
+      uxmjumppads.admin.version: true
+      uxmjumppads.admin.reload: true
+      uxmjumppads.admin.language: true
+  uxmjumppads.admin.edit:
+    description: Set, remove and list the pads on single blocks
+    default: op
+  uxmjumppads.admin.doctor:
+    description: Ask how this plugin is
+    default: op
+  uxmjumppads.admin.version:
+    description: Read the version this server runs
+    default: op
+  uxmjumppads.admin.reload:
+    description: Read the configuration again
+    default: op
+  uxmjumppads.admin.language:
+    description: Set or clear the language another player reads
+    default: op
