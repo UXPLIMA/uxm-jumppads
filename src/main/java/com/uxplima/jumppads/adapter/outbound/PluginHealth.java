@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.function.IntSupplier;
 import java.util.function.Supplier;
 
+import com.uxplima.jumppads.application.message.Keys;
 import com.uxplima.uxmlib.health.HealthCheck;
 import com.uxplima.uxmlib.health.HealthResult;
 
@@ -16,11 +17,12 @@ public final class PluginHealth {
             int count = read.getAsInt();
             List<String> wrong = problems.get();
             if (count == 0) {
-                return HealthResult.fail("no pad type could be read: the server throws nobody");
+                return HealthResult.fail(Keys.DOCTOR_PADS_NONE);
             }
             return wrong.isEmpty()
-                    ? HealthResult.ok(count + " pad types")
-                    : HealthResult.warn(count + " pad types, " + String.join("; ", wrong));
+                    ? HealthResult.ok(Keys.DOCTOR_PADS_READ, "count", count)
+                    : HealthResult.warn(
+                            Keys.DOCTOR_PADS_PROBLEMS, "count", count, "problems", String.join("; ", wrong));
         });
     }
 
@@ -28,9 +30,8 @@ public final class PluginHealth {
         return check("placed pads", () -> {
             List<String> missing = orphans.get();
             return missing.isEmpty()
-                    ? HealthResult.ok(count.getAsInt() + " set on blocks")
-                    : HealthResult.warn(
-                            "these name a pad type config.conf does not have: " + String.join(", ", missing));
+                    ? HealthResult.ok(Keys.DOCTOR_PLACED_COUNT, "count", count.getAsInt())
+                    : HealthResult.warn(Keys.DOCTOR_PLACED_ORPHANS, "pads", String.join(", ", missing));
         });
     }
 
