@@ -92,7 +92,8 @@ public enum Keys implements MessageKey {
     DOCTOR_PADS_READ("admin.doctor.pads.read", "<count> pad types"),
     DOCTOR_PADS_PROBLEMS("admin.doctor.pads.problems", "<count> pad types, and some were left out: <problems>"),
     DOCTOR_PLACED_COUNT("admin.doctor.placed.count", "<count> set on blocks"),
-    DOCTOR_PLACED_ORPHANS("admin.doctor.placed.orphans", "config.conf no longer has the type of the pads at: <pads>");
+    DOCTOR_PLACED_ORPHANS(
+            "admin.doctor.placed.orphans", "<plain>config.conf</plain> no longer has the type of the pads at: <pads>");
 
     public static final String DOCTOR_CHECKS = "admin.doctor.check";
 
