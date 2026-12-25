@@ -23,7 +23,7 @@ import com.uxplima.uxmlib.text.language.LanguageChoices;
 import com.uxplima.uxmlib.text.language.LanguageNames;
 import com.uxplima.uxmlib.text.message.Messages;
 
-@FromConfig(value = JumpPadCommand.KEY, fallbackName = "jumppad", description = "Jump pads")
+@FromConfig(value = JumpPadCommand.KEY, fallbackName = "jumppad", description = "Jump pad commands for players")
 public final class JumpPadCommand {
 
     public static final String KEY = "jumppad";
@@ -41,10 +41,7 @@ public final class JumpPadCommand {
                 messages, choices, () -> settings.current().language().forcedLocale());
     }
 
-    @FromConfig(
-            value = "lang",
-            fallbackName = "lang",
-            description = "Say what language this player reads, and what else this server has")
+    @FromConfig(value = "lang", fallbackName = "lang", description = "Show your language and the ones you can pick")
     @Permission("uxmjumppads.language")
     @PlayerOnly
     public void language(Sender sender) {
@@ -56,10 +53,7 @@ public final class JumpPadCommand {
         messages.send(player, Keys.LANGUAGE_CHOICES, Text.component("languages", available(player)));
     }
 
-    @FromConfig(
-            value = "lang-set",
-            fallbackName = "lang set",
-            description = "Read this plugin in one language, whatever the client is set to")
+    @FromConfig(value = "lang-set", fallbackName = "lang set", description = "Choose the language you read")
     @Permission("uxmjumppads.language")
     @PlayerOnly
     public void setLanguage(Sender sender, @Arg("language") @SuggestUsing(LanguageSuggestions.KEY) String language) {
@@ -85,10 +79,7 @@ public final class JumpPadCommand {
         messages.send(player, Keys.LANGUAGE_CHANGED, Text.placeholder("language", LanguageNames.of(locale)));
     }
 
-    @FromConfig(
-            value = "lang-reset",
-            fallbackName = "lang reset",
-            description = "Follow the client again, as a player who never chose anything does")
+    @FromConfig(value = "lang-reset", fallbackName = "lang reset", description = "Go back to your game's language")
     @Permission("uxmjumppads.language")
     @PlayerOnly
     public void resetLanguage(Sender sender) {
@@ -103,7 +94,7 @@ public final class JumpPadCommand {
     @FromConfig(
             value = "lang-set-player",
             fallbackName = "lang set-player",
-            description = "Set the language another player reads")
+            description = "Set another player's language")
     @Permission("uxmjumppads.admin.language")
     public void setLanguageOf(
             Sender sender,
@@ -115,7 +106,7 @@ public final class JumpPadCommand {
     @FromConfig(
             value = "lang-reset-player",
             fallbackName = "lang reset-player",
-            description = "Clear the language another player chose")
+            description = "Clear another player's language choice")
     @Permission("uxmjumppads.admin.language")
     public void resetLanguageOf(Sender sender, @Arg("player") @SuggestUsing(PlayerNames.KEY) String name) {
         another.reset(sender.bukkit(), name);
